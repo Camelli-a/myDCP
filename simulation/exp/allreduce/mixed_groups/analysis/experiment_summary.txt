@@ -1,0 +1,15 @@
+Mixed-flow experiment (3 runs per group)
+Group 0: 8x100KB; Group 1: 8x100KB+2x1MB; Group 2: 8x100KB+2x4MB; Group 3: 8x100KB+4x8MB
+All flows start at 2s. RNG/RPS seed is identical across groups within each repeat.
+
+Small-flow FCT and large-flow throughput (mean of per-run statistics):
+Group 0 No-Large: small n=8 mean=149.350us p50=149.173us p90=149.881us p99=149.881us max=149.881us mean_slowdown=1.000x p99_slowdown=1.000x; large mean_throughput=0.000Gbps aggregate=0.000Gbps retx_packets=0.0 retx_rate=0.0000 HO_trims=0.0
+Group 1 Light Large: small n=8 mean=404.823us p50=158.241us p90=1155.234us p99=1155.234us max=1155.234us mean_slowdown=2.711x p99_slowdown=7.708x; large mean_throughput=3.203Gbps aggregate=6.406Gbps retx_packets=1120.0 retx_rate=0.5600 HO_trims=824.0
+Group 2 Medium Large: small n=8 mean=404.823us p50=158.241us p90=1155.234us p99=1155.234us max=1155.234us mean_slowdown=2.711x p99_slowdown=7.708x; large mean_throughput=5.932Gbps aggregate=11.864Gbps retx_packets=1219.3 retx_rate=0.1524 HO_trims=870.7
+Group 3 Heavy Large: small n=8 mean=650.452us p50=167.813us p90=1277.863us p99=1277.863us max=1277.863us mean_slowdown=4.355x p99_slowdown=8.526x; large mean_throughput=4.398Gbps aggregate=17.593Gbps retx_packets=2654.0 retx_rate=0.0829 HO_trims=2215.7
+
+Matched small-flow queue-delay delta:
+Group 0 No-Large: n=0 mean=n/a p95=n/a p99=n/a (us)
+Group 1 Light Large: n=4872 mean=2.638 p95=24.277 p99=70.913 (us)
+Group 2 Medium Large: n=4872 mean=2.638 p95=24.277 p99=70.913 (us)
+Group 3 Heavy Large: n=3475 mean=-0.414 p95=40.226 p99=75.991 (us)

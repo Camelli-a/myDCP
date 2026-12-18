@@ -1,0 +1,73 @@
+Retransmission/CC pacing prototype comparison
+Seeds are paired by group. Means and sample SDs are across the three seeds.
+Prototype: large-flow retransmissions only; eligible after the cumulative retry threshold while current rate is below the QP maximum rate. The extra interval is applied after normal packet serialization.
+Repeated trims = HO_TRIM event count minus the number of unique (QP, sequence) pairs; this is a retry-event proxy, not a unique-packet-loss count.
+
+group0
+  small_mean_us: baseline=85.2120 +/- 0.0000; prototype=85.2120 +/- 0.0000; delta=0.0000
+  small_p50_us: baseline=84.9470 +/- 0.0000; prototype=84.9470 +/- 0.0000; delta=0.0000
+  small_p95_us: baseline=149.8810 +/- 0.0000; prototype=149.8810 +/- 0.0000; delta=0.0000
+  small_p99_us: baseline=149.8810 +/- 0.0000; prototype=149.8810 +/- 0.0000; delta=0.0000
+  small_max_us: baseline=149.8810 +/- 0.0000; prototype=149.8810 +/- 0.0000; delta=0.0000
+  small_mean_slowdown: baseline=1.0000 +/- 0.0000; prototype=1.0000 +/- 0.0000; delta=0.0000
+  small_p99_slowdown: baseline=1.0000 +/- 0.0000; prototype=1.0000 +/- 0.0000; delta=0.0000
+  small_trim_count: baseline=0.0000 +/- 0.0000; prototype=0.0000 +/- 0.0000; delta=0.0000
+  small_retransmission_packets: baseline=0.0000 +/- 0.0000; prototype=0.0000 +/- 0.0000; delta=0.0000
+  small_repeated_trim_count: baseline=0.0000 +/- 0.0000; prototype=0.0000 +/- 0.0000; delta=0.0000
+  large_ho_trim_count: baseline=0.0000 +/- 0.0000; prototype=0.0000 +/- 0.0000; delta=0.0000
+  large_retransmission_packets: baseline=0.0000 +/- 0.0000; prototype=0.0000 +/- 0.0000; delta=0.0000
+  large_repeated_trim_count: baseline=0.0000 +/- 0.0000; prototype=0.0000 +/- 0.0000; delta=0.0000
+  mean_large_flow_throughput_gbps: baseline=0.0000 +/- 0.0000; prototype=0.0000 +/- 0.0000; delta=0.0000
+  aggregate_large_throughput_gbps: baseline=0.0000 +/- 0.0000; prototype=0.0000 +/- 0.0000; delta=0.0000
+
+group1
+  small_mean_us: baseline=304.4201 +/- 14.9516; prototype=294.6318 +/- 3.5521; delta=-9.7882
+  small_p50_us: baseline=165.3003 +/- 0.2982; prototype=165.2687 +/- 0.2909; delta=-0.0317
+  small_p95_us: baseline=1108.6228 +/- 81.8888; prototype=1116.5135 +/- 37.6892; delta=7.8907
+  small_p99_us: baseline=1156.2800 +/- 44.0617; prototype=1160.1987 +/- 28.5537; delta=3.9187
+  small_max_us: baseline=1168.1943 +/- 34.9809; prototype=1171.1200 +/- 40.3506; delta=2.9257
+  small_mean_slowdown: baseline=3.5725 +/- 0.1755; prototype=3.4576 +/- 0.0417; delta=-0.1149
+  small_p99_slowdown: baseline=7.7147 +/- 0.2940; prototype=7.7408 +/- 0.1905; delta=0.0261
+  small_trim_count: baseline=319.3333 +/- 24.5425; prototype=327.6667 +/- 38.0307; delta=8.3333
+  small_retransmission_packets: baseline=319.3333 +/- 24.5425; prototype=327.6667 +/- 38.0307; delta=8.3333
+  small_repeated_trim_count: baseline=212.6667 +/- 24.0278; prototype=221.0000 +/- 38.1969; delta=8.3333
+  large_ho_trim_count: baseline=497.0000 +/- 18.2483; prototype=438.6667 +/- 19.5021; delta=-58.3333
+  large_retransmission_packets: baseline=1045.0000 +/- 121.3466; prototype=1036.0000 +/- 77.3240; delta=-9.0000
+  large_repeated_trim_count: baseline=213.3333 +/- 21.1266; prototype=183.3333 +/- 19.6554; delta=-30.0000
+  mean_large_flow_throughput_gbps: baseline=10.7840 +/- 0.1403; prototype=11.0569 +/- 0.1159; delta=0.2729
+  aggregate_large_throughput_gbps: baseline=21.1652 +/- 0.1867; prototype=21.8379 +/- 0.0889; delta=0.6727
+
+group2
+  small_mean_us: baseline=542.2759 +/- 48.4982; prototype=503.5393 +/- 72.4726; delta=-38.7365
+  small_p50_us: baseline=417.1427 +/- 104.5221; prototype=356.6803 +/- 99.6191; delta=-60.4623
+  small_p95_us: baseline=1241.5253 +/- 36.0703; prototype=1159.9697 +/- 100.4136; delta=-81.5557
+  small_p99_us: baseline=1265.9981 +/- 18.1610; prototype=1222.1025 +/- 50.0750; delta=-43.8957
+  small_max_us: baseline=1272.1163 +/- 21.9201; prototype=1237.6357 +/- 39.5542; delta=-34.4807
+  small_mean_slowdown: baseline=6.3638 +/- 0.5691; prototype=5.9093 +/- 0.8505; delta=-0.4546
+  small_p99_slowdown: baseline=8.4467 +/- 0.1212; prototype=8.1538 +/- 0.3341; delta=-0.2929
+  small_trim_count: baseline=635.0000 +/- 46.5081; prototype=635.3333 +/- 117.5429; delta=0.3333
+  small_retransmission_packets: baseline=635.0000 +/- 46.5081; prototype=635.3333 +/- 117.5429; delta=0.3333
+  small_repeated_trim_count: baseline=427.0000 +/- 46.5081; prototype=427.3333 +/- 117.5429; delta=0.3333
+  large_ho_trim_count: baseline=1598.6667 +/- 64.0807; prototype=1376.6667 +/- 34.2101; delta=-222.0000
+  large_retransmission_packets: baseline=2228.0000 +/- 48.6621; prototype=1944.0000 +/- 87.9261; delta=-284.0000
+  large_repeated_trim_count: baseline=951.6667 +/- 70.0024; prototype=770.6667 +/- 47.7214; delta=-181.0000
+  mean_large_flow_throughput_gbps: baseline=5.7571 +/- 0.0823; prototype=5.7803 +/- 0.0594; delta=0.0232
+  aggregate_large_throughput_gbps: baseline=22.6034 +/- 0.2342; prototype=22.3882 +/- 0.5996; delta=-0.2153
+
+group3
+  small_mean_us: baseline=1014.2031 +/- 28.4838; prototype=1003.5813 +/- 41.7355; delta=-10.6218
+  small_p50_us: baseline=1028.9013 +/- 1.8212; prototype=1028.7872 +/- 1.8839; delta=-0.1142
+  small_p95_us: baseline=1326.5818 +/- 82.2496; prototype=1319.4347 +/- 86.5778; delta=-7.1471
+  small_p99_us: baseline=1365.6780 +/- 17.6046; prototype=1364.3731 +/- 18.1659; delta=-1.3049
+  small_max_us: baseline=1375.4520 +/- 2.6984; prototype=1375.6077 +/- 1.1690; delta=0.1557
+  small_mean_slowdown: baseline=11.9021 +/- 0.3343; prototype=11.7775 +/- 0.4898; delta=-0.1247
+  small_p99_slowdown: baseline=9.1117 +/- 0.1175; prototype=9.1030 +/- 0.1212; delta=-0.0087
+  small_trim_count: baseline=1533.3333 +/- 122.5167; prototype=1473.0000 +/- 141.5662; delta=-60.3333
+  small_retransmission_packets: baseline=1533.3333 +/- 122.5167; prototype=1473.0000 +/- 141.5662; delta=-60.3333
+  small_repeated_trim_count: baseline=1076.6667 +/- 122.5411; prototype=1016.3333 +/- 141.9307; delta=-60.3333
+  large_ho_trim_count: baseline=4422.3333 +/- 45.5448; prototype=3843.3333 +/- 12.8970; delta=-579.0000
+  large_retransmission_packets: baseline=4725.6667 +/- 110.3283; prototype=4164.3333 +/- 256.2349; delta=-561.3333
+  large_repeated_trim_count: baseline=3200.0000 +/- 55.5698; prototype=2658.3333 +/- 8.9629; delta=-541.6667
+  mean_large_flow_throughput_gbps: baseline=3.4459 +/- 0.0091; prototype=3.4546 +/- 0.0148; delta=0.0087
+  aggregate_large_throughput_gbps: baseline=26.5771 +/- 0.3909; prototype=26.3414 +/- 0.3925; delta=-0.2357
+

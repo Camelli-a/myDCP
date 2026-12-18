@@ -1,0 +1,26 @@
+16-small-flow congestion ladder
+All groups: 16 fixed 100-KB small flows, start=2s.
+Large flows: 4 MB each, start=2s; counts G0/G1/G2/G3 = 0/2/4/8.
+Seeds paired across groups: 4101, 4102, 4103.
+Percentiles use linear interpolation within each run. Across-seed SD is sample SD (n-1).
+Large aggregate throughput = total large payload bits divided by elapsed time from common start to last large-flow completion.
+Retransmission rate = RETX_SEND packet count divided by ceil(flow bytes / 1000) original data packets.
+Figure 2 left: RETX_SEND packet_bytes summed per fixed 10-us window; Gbps = bits / window duration. Figure 2 right: matched SW_SMALL_DEQ queue-delay difference during 10-us bins containing SW_RETX_ENQ.
+
+Group-level mean +/- sample SD across seeds; min/max ranges are in group_summary.csv:
+Group 0 (0 large): small mean=85.212+/-0.000 us, P50=84.947+/-0.000, P95=149.881+/-0.000, P99=149.881+/-0.000, Max=149.881+/-0.000; mean slowdown=1.000x, P99 slowdown=1.000x; large mean per-flow throughput=0.000+/-0.000 Gbps, aggregate throughput=0.000+/-0.000 Gbps; retransmissions=0.0+/-0.0, retx/original=0.0000, HO trims=0.0+/-0.0
+Group 1 (2 large): small mean=277.096+/-7.771 us, P50=164.528+/-0.183, P95=1040.491+/-71.506, P99=1127.092+/-32.728, Max=1148.742+/-41.254; mean slowdown=3.252x, P99 slowdown=7.520x; large mean per-flow throughput=11.838+/-0.122 Gbps, aggregate throughput=23.433+/-0.328 Gbps; retransmissions=993.0+/-46.5, retx/original=0.1241, HO trims=374.0+/-8.0
+Group 2 (4 large): small mean=502.154+/-32.264 us, P50=340.696+/-91.506, P95=1187.536+/-76.372, P99=1235.684+/-32.934, Max=1247.721+/-22.826; mean slowdown=5.893x, P99 slowdown=8.244x; large mean per-flow throughput=6.073+/-0.139 Gbps, aggregate throughput=23.096+/-0.208 Gbps; retransmissions=1472.3+/-78.0, retx/original=0.0920, HO trims=999.3+/-23.7
+Group 3 (8 large): small mean=977.698+/-44.294 us, P50=1020.281+/-9.713, P95=1282.586+/-92.730, P99=1359.158+/-21.800, Max=1378.301+/-5.565; mean slowdown=11.474x, P99 slowdown=9.068x; large mean per-flow throughput=3.500+/-0.017 Gbps, aggregate throughput=27.208+/-0.188 Gbps; retransmissions=2362.0+/-145.7, retx/original=0.0738, HO trims=2195.3+/-36.7
+
+Queue-delay delta across seeds (each run summarized first; mean/P95/P99 shown as mean +/- sample SD [min, max]):
+Group 0: n=0, mean=0.000+/-0.000 [0.000,0.000] us; P95=0.000+/-0.000 [0.000,0.000]; P99=0.000+/-0.000 [0.000,0.000]
+  pooled samples: mean=0.000, P95=0.000, P99=0.000 us
+Group 1: n=4129, mean=1.905+/-1.288 [0.419,2.677] us; P95=16.501+/-0.760 [15.959,17.370]; P99=38.965+/-2.559 [36.991,41.856]
+  pooled samples: mean=1.929, P95=16.557, P99=39.247 us
+Group 2: n=5206, mean=4.820+/-0.218 [4.573,4.983] us; P95=40.886+/-0.836 [40.088,41.755]; P99=60.015+/-3.857 [55.733,63.218]
+  pooled samples: mean=4.810, P95=40.953, P99=63.025 us
+Group 3: n=4853, mean=-1.373+/-5.498 [-5.652,4.828] us; P95=67.653+/-12.039 [54.395,77.904]; P99=90.093+/-8.722 [80.244,96.837]
+  pooled samples: mean=-0.732, P95=72.847, P99=94.532 us
+
+Per-seed run details are in per_run_summary.csv; fastest/slowest small-flow comparisons are in tail_attribution.csv.

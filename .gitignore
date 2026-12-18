@@ -1,0 +1,5 @@
+simulation/build/
+*.pyc
+.waf-*-*/
+.vscode/
+simulation/dcp_events.txt

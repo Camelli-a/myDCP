@@ -1,0 +1,22 @@
+FCT statistics (us; P99 uses nearest-rank):
+mixed small n=8 mean=385.821 p50=158.412 p95=1131.523 p99=1131.523 max=1131.523
+mixed large n=2 mean=5380.469 p50=5308.595 p95=5452.343 p99=5452.343 max=5452.343
+small_only_baseline small n=8 mean=149.350 p50=149.173 p95=149.881 p99=149.881 max=149.881
+small-flow P99 change vs small-only baseline: 654.948%
+Event-derived queue statistics (us):
+retx_events=2142.000
+retx_rate_queue_pearson_r=0.134
+retx_rate_mean_gbps=20.178
+retx_queue_mean_kib=44.659
+small_queue_samples=2400.000
+retx_active_bins=118.000
+baseline_small_queue_samples=2400.000
+baseline_small_queue_mean_us=22.090
+baseline_small_queue_p99_us=128.771
+small_delay_during_retx_us=21.209
+small_delay_during_retx_p99_us=145.676
+small_delay_outside_retx_us=27.232
+small_delay_increment_us=-6.023
+matched_small_queue_samples_during_retx=1312.000
+matched_small_queue_delay_increment_us=3.420
+matched_small_queue_delay_increment_p99_us=74.299

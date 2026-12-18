@@ -1,0 +1,5 @@
+group,group_label,matched_samples,mean_delta_us,p95_delta_us,p99_delta_us
+Group 0,No-Large,0,,,
+Group 1,Light Large,4872,2.6384306239737274,24.277,70.913
+Group 2,Medium Large,4872,2.6384306239737274,24.277,70.913
+Group 3,Heavy Large,3475,-0.41428719424460436,40.226,75.991
